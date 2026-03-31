@@ -1,0 +1,305 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fff3ea;
+  --surface: rgba(255, 249, 243, 0.78);
+  --foreground: #2d2943;
+  --muted: #766f86;
+  --accent: #e68559;
+  --accent-strong: #d86f45;
+  --accent-soft: #f7dac7;
+  --peach: #f8c79f;
+  --cream: #fff7ef;
+  --lavender: #e7def8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 9% 18%, rgba(250, 203, 165, 0.9), transparent 22%),
+    radial-gradient(circle at 91% 20%, rgba(255, 241, 220, 0.84), transparent 24%),
+    radial-gradient(circle at 75% 84%, rgba(250, 220, 232, 0.56), transparent 22%),
+    linear-gradient(135deg, #f8d0b0 0%, #fff4eb 48%, #f7ecff 100%);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading), sans-serif;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible {
+  outline: 2px solid rgba(100, 83, 181, 0.35);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(232, 133, 89, 0.22);
+  color: #2d2943;
+}
+
+main input:not([type="checkbox"]):not([type="radio"]),
+main select,
+main textarea {
+  min-height: 44px;
+  border-radius: 16px;
+  border: 1px solid #efd8ca;
+  background: rgba(255, 255, 255, 0.92);
+  color: #2d2943;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 10px 28px rgba(218, 121, 77, 0.05);
+}
+
+main button {
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+main button:hover,
+main a:hover {
+  transform: translateY(-1px);
+}
+
+main button:active,
+main a:active {
+  transform: translateY(0);
+}
+
+main [class*="bg-[#0e6f62]"],
+main [class*="bg-[#103c35]"] {
+  background-color: #e68458 !important;
+}
+
+main [class*="text-[#0e6f62]"],
+main [class*="text-[#103c35]"] {
+  color: #d97249 !important;
+}
+
+main [class*="border-[#d7e9e2]"],
+main [class*="border-[#d8eae3]"],
+main [class*="border-[#d8ebe3]"] {
+  border-color: #f2ddd1 !important;
+}
+
+.cm-page-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  border: 1px solid rgba(245, 220, 204, 0.95);
+  background: linear-gradient(135deg, rgba(255, 249, 243, 0.96), rgba(255, 255, 255, 0.82));
+  padding: 1.5rem;
+  box-shadow: 0 20px 55px rgba(217, 136, 96, 0.10);
+}
+
+.cm-page-hero::before {
+  content: "";
+  position: absolute;
+  right: -2rem;
+  top: -2rem;
+  height: 8rem;
+  width: 8rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(246, 199, 159, 0.65), rgba(246, 199, 159, 0));
+}
+
+.cm-page-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e18155;
+}
+
+@keyframes cm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cm-soft-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(230, 133, 89, 0.18);
+  }
+
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 10px rgba(230, 133, 89, 0);
+  }
+}
+
+.cm-animate-in {
+  animation: cm-fade-up 420ms ease both;
+}
+
+.cm-card-hover {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.cm-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 24px 60px rgba(223, 136, 92, 0.14);
+  border-color: #edcfbb;
+}
+
+.cm-soft-pulse {
+  animation: cm-soft-pulse 1.6s ease;
+}
+
+.cm-glow-divider {
+  border-color: #f2ddd1;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.cm-status-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 22px;
+  border: 1px solid #f0ddd0;
+  background: rgba(255, 255, 255, 0.86);
+  padding: 0.9rem 1rem;
+  box-shadow: 0 14px 35px rgba(223, 136, 92, 0.08);
+}
+
+.cm-status-banner::before {
+  content: "";
+  margin-top: 0.25rem;
+  height: 0.55rem;
+  width: 0.55rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: #e68458;
+  box-shadow: 0 0 0 6px rgba(230, 132, 88, 0.12);
+}
+
+.cm-status-banner[data-tone="error"]::before {
+  background: #d86f45;
+  box-shadow: 0 0 0 6px rgba(216, 111, 69, 0.12);
+}
+
+.cm-status-banner[data-tone="success"]::before {
+  background: #d88a56;
+  box-shadow: 0 0 0 6px rgba(216, 138, 86, 0.12);
+}
+
+.cm-status-banner[data-tone="info"]::before {
+  background: #cf8f65;
+  box-shadow: 0 0 0 6px rgba(207, 143, 101, 0.12);
+}
+
+.cm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border: 1px solid #f0ddd0;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 0.42rem 0.78rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #6d6075;
+}
+
+.cm-chip[data-tone="accent"] {
+  background: #fff1e7;
+  color: #cf744b;
+}
+
+.cm-chip[data-tone="success"] {
+  background: #fff6ef;
+  color: #c46940;
+}
+
+.cm-chip[data-tone="soft"] {
+  background: rgba(255, 255, 255, 0.92);
+  color: #766f86;
+}
+
+.cm-stat-panel {
+  border-radius: 22px;
+  border: 1px solid #f0ddd0;
+  background: rgba(255, 255, 255, 0.84);
+  padding: 1rem;
+}
+
+.cm-stat-panel-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #b58a73;
+}
+
+.cm-list-card {
+  border-radius: 22px;
+  border: 1px solid #f0ddd0;
+  background: rgba(255, 255, 255, 0.85);
+  padding: 0.95rem 1rem;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.cm-list-card:hover {
+  transform: translateY(-1px);
+  border-color: #ebcfbe;
+  box-shadow: 0 18px 44px rgba(223, 136, 92, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cm-animate-in,
+  .cm-soft-pulse,
+  .cm-card-hover,
+  .cm-list-card,
+  main button,
+  main a {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
